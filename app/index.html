@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fortress 30</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">F30</div>
+        <div><strong>FORTRESS</strong><span>30</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-icon heart">♥</span><b id="lives">20</b><small>LIVES</small></div>
+        <div class="stat"><span class="stat-icon coin">◆</span><b id="gold">350</b><small>GOLD</small></div>
+        <div class="stat"><span class="stat-icon stage">⚑</span><b id="stageStat">1 / 30</b><small>STAGE</small></div>
+      </div>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♪</button>
+    </header>
+
+    <section class="content">
+      <aside class="sidebar">
+        <div class="panel-title"><span>DEFENSES</span><small>SELECT & PLACE</small></div>
+        <div class="tower-list">
+          <button class="tower-card selected" data-type="arrow">
+            <div class="tower-art arrow-art"><i></i></div>
+            <div class="tower-info"><strong>RANGER</strong><small>Fast · Single target</small></div>
+            <div class="price">◆ 100</div>
+          </button>
+          <button class="tower-card" data-type="cannon">
+            <div class="tower-art cannon-art"><i></i></div>
+            <div class="tower-info"><strong>CANNON</strong><small>Slow · Area damage</small></div>
+            <div class="price">◆ 180</div>
+          </button>
+          <button class="tower-card" data-type="frost">
+            <div class="tower-art frost-art"><i></i></div>
+            <div class="tower-info"><strong>FROST</strong><small>Slows enemies</small></div>
+            <div class="price">◆ 140</div>
+          </button>
+        </div>
+
+        <div class="wave-panel">
+          <div class="wave-head"><span>WAVE</span><strong id="waveNum">1 / 10</strong></div>
+          <div class="wave-track"><div id="waveProgress"></div></div>
+          <div class="enemy-row"><span id="enemyCount">Enemies 0</span><span id="waveStatus">READY</span></div>
+        </div>
+
+        <button class="start-btn" id="startBtn"><span>START WAVE</span><kbd>SPACE</kbd></button>
+      </aside>
+
+      <div class="battle-wrap">
+        <canvas id="game" width="960" height="620"></canvas>
+        <div class="stage-banner" id="stageBanner"><small>STAGE</small><strong id="bannerStage">1</strong></div>
+        <div class="toast" id="toast"></div>
+        <div class="victory" id="victory">
+          <div class="victory-card">
+            <small id="victoryEyebrow">MISSION COMPLETE</small>
+            <h2 id="victoryTitle">WAVE CLEARED</h2>
+            <p id="victoryText">Prepare for the next assault.</p>
+            <button id="nextBtn">NEXT STAGE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
